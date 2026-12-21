@@ -1,0 +1,60 @@
+.offers-wrap {
+  position: relative;
+  height: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.offers-band {
+  position: relative;
+  left: -4vw;
+  width: 108vw;
+  transform: translateY(-50%) rotate(-1.5deg);
+  background: var(--orange);
+  color: var(--ink);
+  padding: clamp(12px, 1.5vh, 18px) 0;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+  pointer-events: auto;
+}
+
+.offers-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.offers-item {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(20px, 2.5vw, 34px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variation-settings: 'wdth' 68, 'wght' 900;
+  white-space: nowrap;
+  padding: 0 clamp(14px, 2vw, 24px);
+}
+
+.offers-bars {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.offers-bars > span {
+  width: 7px;
+  height: 0.78em;
+  background: var(--ink);
+  transform: skewX(-18deg);
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .offers-band {
+    transform: translateY(-50%) rotate(-2deg);
+  }
+}
