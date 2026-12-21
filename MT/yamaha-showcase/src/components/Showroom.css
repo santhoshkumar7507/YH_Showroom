@@ -1,0 +1,401 @@
+.showroom-track {
+  position: relative;
+  height: 190svh;
+  background: var(--ink);
+}
+
+.showroom-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.showroom-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+
+.showroom-canvas.is-cfg {
+  cursor: grab;
+  touch-action: none;
+}
+
+.showroom-canvas.is-cfg:active {
+  cursor: grabbing;
+}
+
+/* Line-up heading */
+.showroom-head {
+  position: absolute;
+  top: clamp(78px, 11vh, 112px);
+  left: var(--gutter);
+  z-index: 6;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease), transform 0.55s var(--ease);
+}
+
+.showroom-head.is-hidden {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.showroom-head__title {
+  font-size: clamp(34px, 5.2vw, 72px);
+  color: var(--white);
+}
+
+.showroom-head__sub {
+  margin-top: 8px;
+  color: rgba(232, 228, 221, 0.8);
+  font-size: clamp(14px, 1.15vw, 17px);
+}
+
+/* Bike interactive labels overlay */
+.showroom-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.showroom-labels.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.showroom-bike-btn {
+  position: absolute;
+  transform: translate(-50%, 6px);
+  pointer-events: auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: auto;
+  gap: 1px;
+  padding: 6px 12px 6px;
+  border-radius: 10px;
+  background: rgba(10, 14, 23, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  transition: transform 0.35s var(--ease), opacity 0.35s ease, border-color 0.25s ease, background 0.25s ease;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.showroom-bike-btn__name {
+  font-size: clamp(11px, 0.92vw, 14px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-variation-settings: 'wdth' 76, 'wght' 900;
+  white-space: nowrap;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  transition: color 0.25s ease;
+}
+
+.showroom-bike-btn__price {
+  font-size: clamp(10px, 0.78vw, 12px);
+  font-weight: 700;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+
+.showroom-bike-btn__bar {
+  margin-top: 3px;
+  width: 0;
+  height: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  transition: width 0.35s var(--ease);
+}
+
+.showroom-bike-btn:hover,
+.showroom-bike-btn.is-hot {
+  background: rgba(18, 24, 38, 0.88);
+  border-color: rgba(0, 212, 255, 0.55);
+  transform: translate(-50%, -14%);
+}
+
+.showroom-bike-btn:hover .showroom-bike-btn__name,
+.showroom-bike-btn:focus-visible .showroom-bike-btn__name,
+.showroom-bike-btn.is-hot .showroom-bike-btn__name {
+  color: var(--orange);
+}
+
+.showroom-bike-btn:hover .showroom-bike-btn__bar,
+.showroom-bike-btn:focus-visible .showroom-bike-btn__bar,
+.showroom-bike-btn.is-hot .showroom-bike-btn__bar {
+  width: 100%;
+}
+
+.showroom-bike-btn.is-dim {
+  opacity: 0.45;
+}
+
+/* Configurator panel */
+.cfg-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(390px, 34vw);
+  background: rgba(10, 14, 23, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(22px, 3.2vh, 34px) clamp(20px, 2.4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 12;
+  transform: translateX(104%);
+  transition: transform 0.65s var(--ease);
+  overflow: hidden;
+}
+
+.cfg-panel.is-open {
+  transform: translateX(0);
+}
+
+.cfg-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  padding: 6px 0;
+  width: fit-content;
+  transition: color 0.25s ease;
+}
+
+.cfg-back:hover {
+  color: var(--orange);
+}
+
+.cfg-back svg {
+  transition: transform 0.3s var(--ease);
+}
+
+.cfg-back:hover svg {
+  transform: translateX(-4px);
+}
+
+.cfg-title {
+  font-size: clamp(28px, 2.9vw, 44px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  font-variation-settings: 'wdth' 62, 'wght' 900;
+  margin-top: 10px;
+}
+
+.cfg-price-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cfg-price {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 900;
+  color: var(--white);
+}
+
+.cfg-emi {
+  font-size: 11.5px;
+  color: var(--steel);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 102, 255, 0.14);
+  border: 1px solid rgba(0, 212, 255, 0.28);
+}
+
+.cfg-emi strong {
+  color: var(--cyan);
+}
+
+.cfg-block {
+  margin-top: clamp(12px, 2vh, 20px);
+}
+
+.cfg-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.cfg-label__val {
+  color: rgba(232, 228, 221, 0.72);
+  font-weight: 500;
+}
+
+.cfg-swatches {
+  display: flex;
+  gap: 8px;
+}
+
+.cfg-swatch {
+  height: 36px;
+  flex: 1;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  transition: flex 0.35s var(--ease), border-color 0.25s ease, transform 0.25s ease;
+  position: relative;
+}
+
+.cfg-swatch.is-active {
+  flex: 2.2;
+  border-color: var(--white);
+  box-shadow: 0 0 0 2px var(--ink) inset;
+}
+
+.cfg-lights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.cfg-light-btn {
+  padding: 9px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(247, 245, 242, 0.75);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.cfg-light-btn.is-active {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.cfg-specs {
+  margin-top: clamp(10px, 1.8vh, 18px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cfg-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(6px, 1vh, 9px) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12.5px;
+  gap: 12px;
+}
+
+.cfg-spec-row span:first-child {
+  color: var(--steel);
+}
+
+.cfg-spec-row span:last-child {
+  font-weight: 700;
+  color: var(--white);
+  text-align: right;
+}
+
+.cfg-footer {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cfg-cta {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.cfg-hint {
+  font-size: 11px;
+  color: var(--steel);
+  text-align: center;
+}
+
+.cfg-drag-badge {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(20px + var(--bar, 0px));
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(10, 14, 23, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+  color: rgba(247, 245, 242, 0.85);
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.cfg-drag-badge.is-open {
+  opacity: 1;
+}
+
+@media (max-width: 960px) {
+  .cfg-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    max-height: 54svh;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px 20px 0 0;
+    padding: 16px 20px calc(18px + var(--bar, 0px));
+    transform: translateY(104%);
+  }
+  .cfg-panel.is-open {
+    transform: translateY(0);
+  }
+  .cfg-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 14px;
+  }
+  .cfg-spec-row {
+    font-size: 11px;
+    padding: 5px 0;
+  }
+  .cfg-hint,
+  .cfg-drag-badge {
+    display: none;
+  }
+}
+
+@media (max-height: 740px) and (min-width: 961px) {
+  .cfg-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 12px;
+  }
+  .cfg-spec-row {
+    font-size: 11px;
+    padding: 5px 0;
+  }
+}
