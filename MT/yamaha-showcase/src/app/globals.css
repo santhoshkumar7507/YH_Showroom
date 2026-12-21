@@ -1,0 +1,176 @@
+:root {
+  --font-saira: 'Saira', system-ui, -apple-system, sans-serif;
+  /* Yamaha Signature Dark Motorsport Palette */
+  --ink: #0a0e17;
+  --coal: #121826;
+  --surface: rgba(18, 24, 38, 0.78);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --steel: #8c98ad;
+  --bone: #dce4f2;
+  --white: #f4f7fc;
+
+  /* Brand Accents */
+  --blue: #0066ff;
+  --blue-deep: #0047b8;
+  --cyan: #00d4ff;
+  --red: #e60023;
+
+  /* Legacy alias mapped to Yamaha Racing Blue for seamless structural parity */
+  --orange: #0066ff;
+  --orange-deep: #0047b8;
+  --hot: #00d4ff;
+
+  --gutter: clamp(20px, 4vw, 72px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --bar: calc(100lvh - 100svh);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-saira), 'Saira', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  scroll-behavior: auto;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--ink);
+  color: var(--white);
+  min-height: 100svh;
+  overflow-x: clip;
+  line-height: 1.5;
+}
+
+img,
+picture,
+canvas,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.on-blue,
+.on-orange {
+  --hot: #f4f7fc;
+}
+
+/* Pause decorative loops inside sleeping sections */
+.asleep *,
+.asleep *::before,
+.asleep *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Smooth keyframes */
+@keyframes pulse-arrow {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.35;
+  }
+}
+
+@keyframes spin-halo {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes chrome-sweep {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+
+/* Slat transition overlay */
+.slat-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.slat-transition__bar {
+  background: linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 100%);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.slat-transition.is-entering .slat-transition__bar {
+  transform: scaleY(1);
+  transition: transform 0.38s var(--ease);
+}
+
+.slat-transition.is-leaving .slat-transition__bar {
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 0.42s var(--ease);
+}
